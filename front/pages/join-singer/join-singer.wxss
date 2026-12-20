@@ -1,0 +1,43 @@
+.join-page { min-height: 100vh; padding: 40rpx 32rpx calc(40rpx + env(safe-area-inset-bottom)); background: var(--ui-canvas); color: var(--ui-ink); }
+.intro-title { padding: 0 4rpx; font-size: 36rpx; line-height: 52rpx; font-weight: 600; }
+.intro-note { margin: 12rpx 4rpx 36rpx; color: var(--ui-muted); font-size: 24rpx; line-height: 38rpx; }
+.form-card { padding: 0 28rpx; border-radius: var(--ui-radius); background: #fff; }
+.field { display: flex; align-items: center; gap: 24rpx; min-height: 112rpx; }
+.field + .field { border-top: 1rpx solid var(--ui-line); }
+.label { flex-shrink: 0; width: 140rpx; font-size: var(--ui-body); }
+.field input { flex: 1; min-width: 0; height: 80rpx; font-size: 27rpx; }
+.placeholder { color: var(--ui-muted); }
+.bio-card { margin-top: 24rpx; padding: 28rpx; }
+.bio-card .label { width: auto; }
+.optional { margin-left: 12rpx; font-size: var(--ui-caption); color: var(--ui-muted); }
+.bio-card textarea { box-sizing: border-box; width: 100%; height: 160rpx; margin-top: 24rpx; font-size: 26rpx; line-height: 40rpx; }
+.counter { text-align: right; color: var(--ui-muted); font-size: 22rpx; }
+.submit-button { width: 100%; height: 88rpx; margin-top: 36rpx; padding: 0; border-radius: var(--ui-radius); background: var(--ui-action); color: #fff; line-height: 88rpx; font-size: 29rpx; }
+.submit-button[disabled] { background: var(--ui-disabled); color: #fff; }
+.form-note { margin-top: 20rpx; text-align: center; color: var(--ui-muted); font-size: var(--ui-caption); line-height: 36rpx; }
+
+.identity-row { display:flex; gap:20rpx; }.identity-upload { flex:1; padding:36rpx 12rpx; text-align:center; font-size:24rpx; line-height:40rpx; background:var(--ui-soft); border:1rpx solid var(--ui-line); border-radius:10rpx; }
+.join-page { padding:24rpx 24rpx calc(40rpx + env(safe-area-inset-bottom)); }
+.intro-title { font-size:32rpx; line-height:46rpx; }
+.form-card { background:var(--ui-card); }
+.field { min-height:100rpx; gap:16rpx; }
+.field .label { width:132rpx; }
+.field picker { flex:1; min-width:0; font-size:27rpx; }
+.identity-upload { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:160rpx; background:#fff; padding:24rpx 10rpx; }
+.identity-preview { width:100%; height:160rpx; margin-bottom:12rpx; }
+.bio-card .intro-note { margin:12rpx 0 24rpx; }
+
+.status-card { margin:16rpx 0 0; padding:28rpx 24rpx; border-radius:10rpx; background:var(--ui-card); }
+.status-card .intro-title { padding:0; font-size:32rpx; line-height:46rpx; }
+.status-card .intro-note { margin:12rpx 0 0; font-size:24rpx; line-height:38rpx; }
+
+.submit-button[disabled] { background:#141414; color:#fff; opacity:1; }
+.submit-button { display:block; width:100%; height:88rpx; margin-top:36rpx; border-radius:10rpx; text-align:center; font-weight:600; }
+
+
+.join-page .submit-button { background:#141414 !important; color:#fff !important; opacity:1 !important; height:96rpx; line-height:96rpx; font-size:30rpx; margin-top:36rpx; margin-bottom:16rpx; }
+.join-page .submit-button[disabled] { background:#141414 !important; color:#fff !important; opacity:1 !important; }
+
+
+.join-page .submit-button { display:block; box-sizing:border-box; width:100%; height:96rpx; margin:28rpx 0 16rpx; padding:0; border-radius:10rpx; background:#141414 !important; color:#fff !important; line-height:96rpx; font-size:30rpx; text-align:center; }
+.join-page .submit-button.submit-pending, .join-page .submit-button[disabled] { background:#c7c8cc !important; color:#fff !important; opacity:1 !important; }

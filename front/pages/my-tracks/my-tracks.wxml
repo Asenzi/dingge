@@ -1,0 +1,22 @@
+<view class="tracks-page">
+ <view class="heading">{{editingId ? '编辑曲目' : '上传擅长的歌曲'}}</view>
+ <view class="note">填写歌曲信息，管理员审核并设置点播价格</view>
+ <view class="card">
+  <view class="field"><text>歌名</text><input value="{{form.title}}" data-field="title" bindinput="onInput" maxlength="80" placeholder="请输入歌名" /></view>
+  <view class="field"><text>原唱</text><input value="{{form.artist}}" data-field="artist" bindinput="onInput" maxlength="80" placeholder="请输入原唱" /></view>
+  <view class="field"><text>风格</text><input value="{{form.style}}" data-field="style" bindinput="onInput" maxlength="60" placeholder="选填，如民谣、流行" /></view>
+  <textarea value="{{form.description}}" data-field="description" bindinput="onInput" maxlength="500" placeholder="选填，介绍你的演唱特色" />
+ </view>
+ <button class="submit" bindtap="save" loading="{{saving}}" disabled="{{saving || loading || loadFailed}}">提交审核</button>
+ <view wx:if="{{editingId}}" class="cancel" bindtap="cancel">取消编辑</view>
+ <view class="list-title">已上传曲目</view>
+ <view wx:if="{{loading}}" class="note">加载中…</view>
+ <view wx:elif="{{loadFailed}}" class="note" bindtap="onShow">读取失败，点击重试</view>
+ <view wx:elif="{{!tracks.length}}" class="note">还没有曲目，上传你的第一首歌吧</view>
+ <view class="card track" wx:for="{{tracks}}" wx:key="id">
+  <view class="track-title">{{item.title}}<text class="status">{{item.status === 'published' ? '已通过' : item.status === 'rejected' ? '未通过' : '待审核'}}</text></view>
+  <view class="note">{{item.artist}} {{item.style ? ' · ' + item.style : ''}}</view>
+  <view class="note">{{item.price_cents ? '点播价 ¥' + item.price_cents / 100 : '等待管理员定价'}}</view>
+  <view class="actions"><text bindtap="edit" data-id="{{item.id}}">编辑</text><text bindtap="remove" data-id="{{item.id}}">删除</text></view>
+ </view>
+</view>

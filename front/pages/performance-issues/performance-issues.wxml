@@ -1,0 +1,11 @@
+<view class="page"><view wx:if="{{settlement}}" class="card"><view class="heading">实际履约核算</view><view class="description">应退金额 ¥{{settlement.refund}}</view><view wx:for="{{settlement.details}}" wx:key="singerId" class="description">{{item.name}} · 实唱 {{item.actualMinutes}} / {{item.scheduledMinutes}} 分钟 · 应退 ¥{{item.refund}}</view><view class="note">{{settlement.note}}</view><view class="note">实际退款进度以订单状态为准。</view></view>
+ <view wx:if="{{error}}" class="card" bindtap="load">{{error}} · 点击重试</view>
+ <view wx:if="{{loading}}" class="note">加载中…</view>
+ <view wx:if="{{!loading && !error && !items.length}}" class="card note">暂无演出异常记录</view>
+ <view class="card" wx:for="{{items}}" wx:key="id">
+  <view class="heading"><text>{{item.name}} · {{item.typeText}}</text><text class="note">{{item.statusText}}</text></view>
+  <view class="description">{{item.reason}}</view><view class="note">提交于 {{item.createdText}}</view>
+  <view wx:if="{{item.resolution}}" class="resolution"><view>平台处理说明</view><view class="description">{{item.resolution}}</view><view wx:if="{{item.replacement_name}}">替换歌手 {{item.replacement_name}}</view><view class="note">{{item.resolvedText}}</view></view>
+ </view>
+ <button wx:if="{{performers.length && !error}}" bindtap="report" disabled="{{busy}}">报告演出异常</button>
+</view>

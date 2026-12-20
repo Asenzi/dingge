@@ -1,0 +1,10 @@
+<view class="page">
+ <view wx:if="{{items.length}}" class="toolbar" bindtap="readAll">全部已读</view>
+ <view wx:if="{{loading}}" class="empty">加载中…</view>
+ <view wx:if="{{error}}" class="empty" bindtap="load">{{error}} · 点击重试</view>
+ <view wx:if="{{!loading && !error && !items.length}}" class="empty">暂无消息</view>
+ <view class="card {{item.read?'read':''}}" wx:for="{{items}}" wx:key="key" bindtap="open" data-key="{{item.key}}">
+  <view class="heading"><text>{{item.title}}</text><text class="indicator" wx:if="{{!item.read}}">未读</text></view>
+  <view class="description">{{item.description}}</view><view class="link">查看详情 ›</view>
+ </view>
+</view>

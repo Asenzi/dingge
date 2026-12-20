@@ -1,0 +1,46 @@
+<view class="home-page">
+  <view class="search-header" style="padding-top:{{navTop}}px;padding-right:{{navRight}}px;height:{{navHeight}}px;">
+    <view class="nav-row" style="height:{{navRowHeight}}px;">
+      <picker mode="region" value="{{region}}" bindchange="changeCity" class="city-picker"><view class="city-label"><text>{{city}}</text><image class="city-arrow" src="/assets/icons/chevron-down-icon.png" /></view></picker>
+      <view class="search-box"><image class="search-icon" src="/assets/icons/search-icon.png" /><input class="search-input" value="{{keyword}}" bindinput="onSearch" bindblur="blurSearch" focus="{{searchFocused}}" placeholder="{{singerMode ? '搜索需求、区域、类型' : '搜索歌手、歌曲'}}" placeholder-class="search-placeholder" confirm-type="search" /><view wx:if="{{keyword}}" class="clear-search" bindtap="clearSearch">清除</view></view>
+    </view>
+  </view>
+  <swiper wx:if="{{!singerMode && !keyword && banners.length}}" class="home-carousel" indicator-dots indicator-color="rgba(255, 255, 255, .55)" indicator-active-color="#ffffff" autoplay interval="4500" duration="350" circular>
+    <swiper-item wx:for="{{banners}}" wx:key="id"><image class="carousel-image" src="{{item.image}}" mode="aspectFill" /></swiper-item>
+  </swiper>
+  <block wx:if="{{singerMode}}">
+    <view class="home-category-row demand-categories" style="top:{{navHeight}}px;">
+      <view wx:for="{{categories}}" wx:key="*this" class="home-category-pill {{category===item?'home-category-active':''}}" bindtap="selectCategory" data-category="{{item}}">{{item}}</view>
+    </view>
+    <view wx:if="{{demandLoading}}" class="empty-state">加载中…</view>
+    <view wx:elif="{{demandError}}" class="empty-state" bindtap="loadDemands">{{demandError}} · 点击重试</view>
+    <view wx:elif="{{!demands.length}}" class="empty-state"><view class="empty-title">暂无符合条件的定制需求</view><view class="empty-note">可尝试其他分类、区域或关键词</view></view>
+    <view wx:for="{{demands}}" wx:key="id" class="demand-card" bindtap="goDemand" data-id="{{item.id}}" hover-class="row-pressed">
+      <view class="demand-head"><view class="demand-title">{{item.title}}</view><text class="demand-state">待安排</text></view>
+      <view class="demand-type">{{item.style}} · {{item.performer_count}}位演员</view>
+      <view class="demand-field"><text>演出时间</text><view>{{item.timeText}}<text wx:if="{{item.endText}}"> 至 {{item.endText}}</text></view></view>
+      <view class="demand-field"><text>演出区域</text><view>{{item.region}}</view></view>
+      <view class="demand-description {{item.expanded?'':'demand-clamp'}}">{{item.description}}</view>
+      <view class="demand-bottom"><view class="demand-amount"><text>¥</text>{{item.amountText}}<text class="demand-total">总预算</text></view><view class="demand-expand" catchtap="goDemand" data-id="{{item.id}}">查看详情</view></view>
+    </view>
+  </block>
+  <view wx:if="{{!singerMode}}" class="home-shortcuts">
+    <view wx:for="{{shortcuts}}" wx:key="key" class="home-shortcut" role="button" bindtap="openShortcut" data-key="{{item.key}}">
+      <image src="{{item.icon}}" mode="aspectFit" />
+      <text>{{item.label}}</text>
+    </view>
+  </view>
+  <view wx:if="{{!singerMode}}" id="home-categories" class="home-category-row" style="top:{{navHeight}}px;">
+    <view wx:for="{{categories}}" wx:key="*this" class="home-category-pill {{category === item ? 'home-category-active' : ''}}" role="button" data-category="{{item}}" bindtap="selectCategory">{{item}}</view>
+  </view>
+  <block wx:if="{{!singerMode}}"><view class="singer-list" wx:if="{{visibleSingers.length}}">
+    <view class="singer-row" wx:for="{{visibleSingers}}" wx:key="id" bindtap="goSinger" data-id="{{item.id}}" hover-class="row-pressed">
+      <image class="singer-photo" src="{{item.photo}}" mode="aspectFill" />
+      <view class="singer-info"><view class="singer-name">{{item.name}}</view><view class="singer-meta"><text class="reviews">{{item.city}} · 认证歌手</text></view><view class="singer-tags">{{item.styleText}}</view></view>
+      <view class="singer-action"><view class="price" wx:if="{{item.priceFrom !== null}}"><text class="currency">¥</text>{{item.priceFrom}}<text class="price-unit">起</text></view><view class="view-singer">查看歌手<image class="chevron" src="/assets/icons/profile/chevron-right.svg" /></view></view>
+    </view>
+  </view>
+  <view wx:elif="{{loading}}" class="empty-state">加载中…</view><view wx:elif="{{error}}" class="empty-state" bindtap="load">{{error}} · 点击重试</view><view wx:else class="empty-state"><view class="empty-title">暂时没有找到合适的歌手</view><view class="empty-note">试试其他关键词，或查看全部歌手</view><view class="reset-link" bindtap="resetFilters">查看全部</view></view>
+  <view class="home-note">每一次相聚，都值得一首好歌</view>
+</block>
+</view>

@@ -1,0 +1,2 @@
+const mysql=require('mysql2/promise'),fs=require('fs')
+;(async()=>{const db=await mysql.createConnection({...JSON.parse(fs.readFileSync('.mysql/admin.json')),database:process.env.MYSQL_DATABASE});try{await db.query("CREATE TABLE IF NOT EXISTS performance_settlements(request_id INT UNSIGNED PRIMARY KEY,details JSON NOT NULL,refund_cents INT NOT NULL,note VARCHAR(500) NOT NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)")}finally{await db.end()}})().catch(e=>{console.error(e.message);process.exitCode=1})

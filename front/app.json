@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/demand-detail/demand-detail",
+    "pages/applications/applications",
+    "pages/messages/messages",
+    "pages/performance-issues/performance-issues",
+    "pages/singer/singer",
+    "pages/order/order",
+    "pages/order-detail/order-detail",
+    "pages/orders/orders",
+    "pages/profile/profile",
+    "pages/login/login",
+    "pages/join-singer/join-singer",
+    "pages/my-tracks/my-tracks",
+    "pages/activities/activities",
+    "pages/schedule/schedule",
+    "pages/wallet/wallet",
+    "pages/logs/logs",
+    "pages/reserve/reserve"
+  ],
+  "tabBar": {
+    "custom": true,
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "订歌",
+    "navigationBarBackgroundColor": "#F7F8FA",
+    "backgroundColor": "#F7F8FA"
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,23 @@
+.orders-page{min-height:100vh;padding:32rpx 32rpx calc(36rpx + env(safe-area-inset-bottom));background:var(--ui-canvas);color:var(--ui-ink)}.page-heading{font-size:36rpx;font-weight:600;margin:4rpx 0 24rpx}.view-tabs{display:flex;gap:36rpx;margin:4rpx 0 28rpx}.view-tab{font-size: var(--ui-heading);color:var(--ui-muted);padding-bottom:16rpx}.view-tab.selected{color:var(--ui-ink);font-weight:600;border-bottom:5rpx solid var(--ui-action)}.filters{display:flex;justify-content:space-between;gap:8rpx;margin-bottom:28rpx}.filter{font-size:24rpx;color:var(--ui-muted);padding:12rpx 14rpx;white-space:nowrap;border-radius:var(--ui-radius)}.filter.active{color:var(--ui-strong-muted);background:var(--ui-soft)}.order-card,.empty-card{background:#fff;border-radius:var(--ui-radius);padding:28rpx;margin-bottom:24rpx}.card-top{display:flex;justify-content:space-between;align-items:center;font-size: var(--ui-caption)}.type{color:var(--ui-muted)}.status{color:var(--ui-strong-muted)}.song-title{font-size:34rpx;font-weight:600;margin:24rpx 0;word-break:break-all}.detail{display:flex;gap:24rpx;margin-top:16rpx;font-size:25rpx;color:var(--ui-muted);line-height:38rpx}.detail text{flex:1;min-width:0;color:var(--ui-strong-muted);word-break:break-all}.order-number{font-size:21rpx;color:var(--ui-muted);margin-top:24rpx;word-break:break-all}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:16rpx;margin-top:24rpx;padding-top:24rpx;border-top:1rpx solid var(--ui-line)}.amount{font-size: var(--ui-heading);font-weight:600;color:var(--ui-strong-muted)}.actions{display:flex;gap:12rpx;flex-wrap:wrap;justify-content:flex-end}.outline,.small-primary{width:auto;min-width:136rpx;margin:0;padding:0 20rpx;height:60rpx;line-height:60rpx;font-size: var(--ui-caption);border-radius:var(--ui-radius)}.outline{background:var(--ui-soft);color:var(--ui-strong-muted)}.small-primary,.primary{background:var(--ui-action);color:#fff}.empty-card{text-align:center;padding:72rpx 28rpx}.empty-title{font-size:29rpx;color:var(--ui-strong-muted)}.note{font-size: var(--ui-caption);line-height:36rpx;color:var(--ui-muted);margin:16rpx 0}.primary{width:280rpx;height:80rpx;line-height:80rpx;font-size: var(--ui-body);margin-top:32rpx;border-radius:var(--ui-radius);padding:0}.retry{font-size:26rpx;color:var(--ui-strong-muted);padding:16rpx}.list-note{text-align:center;padding:24rpx;color:var(--ui-muted);font-size: var(--ui-caption)}
+
+.order-card { padding: 24rpx; margin-bottom: 20rpx; }
+.order-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16rpx; }
+.order-title { min-width: 0; font-size: var(--ui-heading); font-weight: 650; overflow-wrap: anywhere; }
+.order-status { flex: none; padding: 4rpx 12rpx; border-radius: var(--ui-radius); background: var(--ui-canvas); font-size: var(--ui-caption); }
+.status-emphasis { background: var(--ui-soft); color: var(--ui-ink); }
+.order-meta { margin-top: 8rpx; color: var(--ui-muted); font-size: var(--ui-caption); }
+.order-address { gap: 16rpx; margin-top: 8rpx; }
+.card-bottom { margin-top: 18rpx; padding-top: 16rpx; flex-wrap: wrap; }
+.card-bottom .amount { color: var(--ui-ink); white-space: nowrap; }
+.card-bottom .actions { margin-left: auto; }
+.actions button { flex: none; width: auto; max-width: none; min-width: 0; margin: 0; padding: 0 18rpx; height: 56rpx; line-height: 54rpx; border-radius: var(--ui-radius); font-size: var(--ui-caption); }
+.order-primary { color: #fff; background: var(--ui-action); border: 1rpx solid var(--ui-action); }
+.order-secondary { color: var(--ui-strong-muted); background: #fff; border: 1rpx solid var(--ui-line); }
+
+.casting { margin-top: 24rpx; font-size: 26rpx; }
+.cast-head,.candidate { display:flex; align-items:center; justify-content:space-between; gap:16rpx; padding:20rpx 0; border-top:1rpx solid var(--ui-line); }
+.artist-copy { flex:1; min-width:0; overflow-wrap:anywhere; }
+.pick,.picked { padding:10rpx 18rpx; border-radius:10rpx; background:var(--ui-soft); }
+.picked,.casting .cast-submit { background:#161616; color:white; }
+.casting .cast-submit { width:100%; border-radius:10rpx; font-size:27rpx; }
+.casting .cast-submit[disabled] { background:#ddd; color:#777; }

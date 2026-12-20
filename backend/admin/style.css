@@ -1,0 +1,32 @@
+body{margin:0;background:#f7f8fc;color:#252837;font:15px system-ui}main{max-width:960px;margin:40px auto;padding:0 24px}section,.card,form{background:white;padding:24px;border-radius:16px;margin:20px 0}label{display:block;margin:12px 0}input,textarea{display:block;box-sizing:border-box;width:100%;border:1px solid #ddd;border-radius:8px;padding:12px;margin-top:8px;font:inherit}button{border:0;border-radius:8px;padding:12px 20px;background:#7655ed;color:white;cursor:pointer;margin:4px}button:disabled{opacity:.5}nav{display:flex;gap:8px;flex-wrap:wrap}p{line-height:1.7;color:#747888;white-space:pre-wrap}.card{border:1px solid #eee}#message{color:#7655ad}[hidden]{display:none!important}
+/* Keep the workspace wide while preserving readable forms. */
+main:has(#workspace) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: clamp(16px, 4vw, 48px);
+}
+
+#auth, #activity {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+}
+
+#list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+#list .card {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  main:has(#workspace) { margin-block: 24px; }
+  #workspace, #auth, #activity, #list .card { padding: 16px; }
+}

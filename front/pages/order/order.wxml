@@ -1,0 +1,58 @@
+<view class="checkout">
+  <view wx:if="{{loading}}" class="state">正在加载订单信息…</view>
+  <view wx:elif="{{error}}" class="state" bindtap="load">{{error}} · 点击重试</view>
+  <block wx:elif="{{singer}}">
+    <view class="card performer">
+      <image class="avatar" src="{{singer.photo}}" mode="aspectFill" />
+      <view class="grow"><view class="name">{{singer.name}}</view><view class="muted">{{singer.city}} · 认证演员</view></view>
+    </view>
+    <view class="heading">演出服务</view>
+    <picker mode="selector" range="{{services}}" range-key="name" value="{{serviceIndex}}" bindchange="selectService" disabled="{{services.length < 2 || saving}}">
+      <view class="card service">
+        <view class="grow"><view class="name">{{services[serviceIndex].name}}</view><view class="muted">{{services[serviceIndex].note}}</view><view wx:if="{{song}}" class="muted">已选歌曲：{{song.title}}</view></view>
+        <view class="service-cost"><text>¥{{services[serviceIndex].price}}</text><text wx:if="{{services.length > 1}}" class="change">更换场景 ›</text></view>
+      </view>
+    </picker>
+    <view class="heading">服务类型</view>
+    <view class="choices">
+      <view class="choice {{type === 'now' ? 'selected' : ''}}" bindtap="type" data-type="now">
+        <image src="/assets/icons/profile/bolt.svg" mode="aspectFit" />
+        <view><view class="name">即时点歌</view><view class="muted">平台尽快安排</view></view>
+      </view>
+      <view class="choice {{type === 'reserve' ? 'selected' : ''}}" bindtap="type" data-type="reserve">
+        <image src="/assets/icons/profile/calendar-days.svg" mode="aspectFit" />
+        <view><view class="name">提前预约</view><view class="muted">选择到场时间</view></view>
+      </view>
+    </view>
+    <block wx:if="{{type === 'reserve'}}">
+      <view class="heading">上门时间</view><picker mode="time" value="{{endTime}}" bindchange="input" data-field="endTime"><view class="card time">结束时间 {{endTime}}</view></picker>
+      <view class="choices">
+        <picker mode="date" value="{{day}}" bindchange="input" data-field="day"><view class="card time"><image src="/assets/icons/profile/calendar-days.svg" />{{day || '选择日期'}}</view></picker>
+        <picker mode="time" value="{{time}}" bindchange="input" data-field="time"><view class="card time"><image src="/assets/icons/profile/clock.svg" />{{time}}</view></picker>
+      </view>
+    </block>
+    <view class="heading">上门地址与联系人</view>
+    <view class="card fields">
+      <view class="field"><text>地址</text><input placeholder="详细地址、场所及桌号" maxlength="300" value="{{address}}" bindinput="input" data-field="address" /></view>
+      <view class="field"><text>联系人</text><input placeholder="请输入姓名" maxlength="40" value="{{contactName}}" bindinput="input" data-field="contactName" /></view>
+      <view class="field"><text>手机号</text><input placeholder="请输入手机号" type="number" maxlength="11" value="{{contactPhone}}" bindinput="input" data-field="contactPhone" /></view>
+    </view>
+    <view class="heading">订单备注 <text class="muted">选填</text></view>
+    <view class="card remarks">
+      <textarea value="{{remark}}" placeholder="例如：生日宴，希望演唱时送上生日祝福" maxlength="400" bindinput="input" data-field="remark" />
+      <view class="muted counter">{{remark.length}}/400</view>
+    </view>
+    <view wx:if="{{showFees}}" class="fee-mask" bindtap="toggleFees" />
+    <view class="checkout-bar">
+      <view wx:if="{{showFees}}" class="fees-panel">
+        <view class="name">费用明细</view>
+        <view class="fee-row"><text>{{services[serviceIndex].name}} · 1 位演员</text><text>¥{{services[serviceIndex].price}}</text></view>
+      </view>
+      <view class="checkout-summary" role="button" bindtap="toggleFees">
+        <view class="amount">¥{{services[serviceIndex].price}}</view>
+        <view class="muted">{{showFees ? '收起明细' : '费用明细'}}<image class="fee-chevron {{showFees ? 'expanded' : ''}}" src="/assets/icons/chevron-down-icon.png" mode="aspectFit" /></view>
+      </view>
+      <button class="submit" bindtap="submit" loading="{{saving}}" disabled="{{saving}}">{{paymentAvailable ? '提交订单并支付' : '提交订单'}}</button>
+    </view>
+  </block>
+</view>

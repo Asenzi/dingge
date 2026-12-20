@@ -1,0 +1,33 @@
+page {
+  --ui-canvas: #f7f8fa;
+  --ui-ink: #1f2329;
+  --ui-action: #141414;
+  --ui-strong-muted: #5e626a;
+  --ui-muted: #72767e;
+  --ui-line: #e2e2e5;
+  --ui-soft: #e9e9eb;
+  --ui-card: #f0f0f1;
+  --ui-disabled: #a6a8ae;
+  --ui-radius: 10rpx;
+  --ui-heading: 32rpx;
+  --ui-body: 28rpx;
+  --ui-caption: 23rpx;
+  --ui-gutter: 24rpx;
+  --ui-gap: 22rpx;
+  background: var(--ui-canvas);
+  color: var(--ui-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: var(--ui-body);
+  line-height: 1.5;
+}
+
+view,
+text,
+button,
+input {
+  box-sizing: border-box;
+}
+
+button::after {
+  border: none;
+}

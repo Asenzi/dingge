@@ -1,0 +1,43 @@
+<view class="orders-page">
+ <view wx:if="{{!loggedIn}}" class="empty-card"><view class="empty-title">登录后查看{{view==='singer'?'演出':'订单'}}</view><button class="primary" bindtap="login">去登录</button></view>
+ <block wx:else>
+  <view class="filters"><view wx:for="{{filters}}" wx:key="key" class="filter {{filter===item.key?'active':''}}" bindtap="filterOrders" data-key="{{item.key}}">{{item.text}}</view></view>
+  <view wx:if="{{failed}}" class="empty-card"><view>{{error}}</view><view class="retry" bindtap="retry">重新加载</view></view>
+  <view wx:elif="{{!loading && !orders.length}}" class="empty-card"><view class="empty-title">{{view==='singer'?'暂无演出安排':'暂无订单'}}</view><view class="note">{{view==='singer'?'管理员派给你的演出会显示在这里':'你的点歌和定制预约会显示在这里'}}</view></view>
+  <view wx:for="{{orders}}" wx:key="key" class="order-card">
+   <view class="order-head"><text class="order-title">{{item.song_title}}</text><text class="status order-status">{{item.statusText}}</text></view>
+   <view class="order-meta">{{item.typeText}}<text wx:if="{{item.performer_count}}"> · {{item.performer_count}}位演员</text></view>
+   <view class="detail" wx:if="{{item.singer_name && view==='user'}}">歌手<text>{{item.singer_name}}</text></view>
+   <view class="detail">时间<text>{{item.timeText}}</text></view>
+   <view class="detail">地点<text selectable>{{item.address}}</text></view>
+   <view class="detail" wx:if="{{view==='singer'}}">联系人<text>{{item.contact_name}}</text></view>
+   <view class="detail" wx:if="{{item.remark && (item.custom || view==='singer')}}">要求<text>{{item.remark}}</text></view>
+   <view wx:if="{{item.order_no}}" class="order-number" bindtap="copy" data-value="{{item.order_no}}">订单号 {{item.order_no}} · 复制</view>
+   <view wx:if="{{view==='user' && item.custom && item.status==='open'}}" class="casting">
+    <view class="cast-head" bindtap="chooseSingers" data-id="{{item.id}}"><text>{{item.applicant_count}} 人申请 · 需 {{item.performer_count}} 人</text><text>挑选歌手 ›</text></view>
+    <block wx:if="{{choosing===item.id}}">
+     <view wx:if="{{!candidates.length}}" class="note">暂时还没有歌手申请</view>
+     <view wx:for="{{candidates}}" wx:for-item="artist" wx:key="id" class="candidate" bindtap="selectCandidate" data-index="{{index}}">
+      <view class="artist-copy"><view>{{artist.name}} · {{artist.city}}</view><view class="order-meta">{{artist.styles}}</view><view wx:if="{{artist.bio}}" class="order-meta">{{artist.bio}}</view></view>
+      <text class="{{artist.selected?'picked':'pick'}}">{{artist.selected?'已选择':'选择'}}</text>
+     </view>
+     <button wx:if="{{candidates.length}}" class="cast-submit" disabled="{{acting || chosen!==needed}}" bindtap="saveCast">确认出演（{{chosen}}/{{needed}}）</button>
+    </block>
+   </view>
+   <view class="card-bottom">
+    <text wx:if="{{view==='user' && item.amount}}" class="amount">¥{{item.amount}}</text>
+    <text wx:if="{{item.income}}" class="order-meta">接单收入 ¥{{item.income}}</text>
+    <view class="actions"><button wx:if="{{view==='user' && item.custom}}" class="outline" bindtap="customDetail" data-id="{{item.id}}">查看详情</button><button wx:if="{{item.custom && item.status!=='unpaid'}}" class="outline" bindtap="issues" data-id="{{item.id}}">异常记录</button>
+     <button wx:if="{{view==='singer' && item.custom}}" class="outline" bindtap="performanceDetail" data-id="{{item.id}}">演出详情</button>
+     <button wx:if="{{item.active && view==='singer' && item.contact_phone}}" class="outline" bindtap="call" data-phone="{{item.contact_phone}}">联系用户</button>
+     <button wx:if="{{item.stage}}" class="small-primary" bindtap="act" data-key="{{item.key}}" disabled="{{acting}}">{{item.stage==='arrive'?'确认到场':'完成演出'}}</button>
+     <button wx:if="{{!item.custom}}" class="order-primary" bindtap="detail" data-id="{{item.id}}">查看详情</button>
+     <button wx:if="{{item.canCancel}}" class="order-secondary" bindtap="act" data-action="cancel" data-key="{{item.key}}" disabled="{{acting}}">取消预约</button>
+     <button wx:if="{{item.canPay}}" class="order-primary" bindtap="act" data-action="pay" data-key="{{item.key}}" disabled="{{acting}}">去付款</button>
+     <button wx:if="{{item.canConfirm}}" class="order-primary" bindtap="act" data-action="confirm" data-key="{{item.key}}" disabled="{{acting}}">确认履约</button>
+    </view>
+   </view>
+  </view>
+  <view wx:if="{{loading}}" class="list-note">加载中…</view>
+ </block>
+</view>

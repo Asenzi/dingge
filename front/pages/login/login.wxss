@@ -1,0 +1,6 @@
+page { background: #fff; }
+.login-page { min-height: 100vh; padding: 28vh 48rpx calc(40rpx + env(safe-area-inset-bottom)); background: #fff; color: var(--ui-ink); }
+.login-logo { display: block; width: 400rpx; height: 400rpx; margin: 0 auto; }
+.login-button { height: 88rpx; margin-top: 48rpx; padding: 0; border-radius: var(--ui-radius); background: #07c160; color: #fff; font-size: 29rpx; line-height: 88rpx; }
+.login-button[disabled] { background: var(--ui-disabled); color: #fff; }
+.back-link { margin-top: 20rpx; padding: 18rpx; text-align: center; color: var(--ui-muted); font-size: 24rpx; line-height: 36rpx; }

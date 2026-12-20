@@ -1,0 +1,30 @@
+<view class="join-page">
+  <view wx:if="{{loading}}" class="intro-note">正在读取申请信息…</view>
+  <view wx:elif="{{loadFailed}}" class="intro-note" bindtap="onShow">读取失败，点击重试</view>
+  <block wx:if="{{!loading && !loadFailed && (!application || application.status === 'rejected' || application.status === 'pending')}}">
+
+  <view wx:if="{{application.status === 'rejected'}}" class="status-card"><view class="intro-title">申请未通过</view><view class="intro-note">{{application.reason || '请修改资料后重新提交。'}}</view></view>
+  <view class="intro-title">入驻资料</view>
+  <view class="intro-note">请填写本人信息，提交后由平台审核</view>
+  <view class="form-card">
+    <view class="field"><text class="label">姓名</text><input disabled="{{reviewPending}}" value="{{form.name}}" data-field="name" bindinput="onInput" placeholder="请输入真实姓名" placeholder-class="placeholder" maxlength="30" /></view>
+    <view class="field"><text class="label">手机号</text><input disabled="{{reviewPending}}" value="{{form.phone}}" data-field="phone" bindinput="onInput" type="number" placeholder="方便联系的手机号" placeholder-class="placeholder" maxlength="11" /></view>
+    <view class="field"><text class="label">所在城市</text><input disabled="{{reviewPending}}" value="{{form.city}}" data-field="city" bindinput="onInput" placeholder="例如：拉萨市" placeholder-class="placeholder" maxlength="40" /></view>
+    <view class="field"><text class="label">详细地址</text><input disabled="{{reviewPending}}" value="{{form.address}}" data-field="address" bindinput="onInput" placeholder="区县、街道及门牌号" maxlength="200" /></view>
+    <view class="field"><text class="label">演员类型</text><picker mode="selector" range="{{performerTypes}}" disabled="{{!performerTypes.length || (reviewPending)}}" bindchange="selectPerformerType"><view>{{form.styles || '请选择演员类型'}} ›</view></picker></view>
+  </view>
+  <view class="form-card bio-card"><view class="label">身份证照片</view><view class="intro-note">请上传本人清晰、完整的身份证照片，仅用于入驻审核</view><view class="identity-row"><view class="identity-upload" bindtap="chooseIdentity" data-side="idFront"><image wx:if="{{frontPreview}}" class="identity-preview" src="{{frontPreview}}" mode="aspectFit" />{{form.idFront ? '人像面已上传' : '上传身份证人像面'}}</view><view class="identity-upload" bindtap="chooseIdentity" data-side="idBack"><image wx:if="{{backPreview}}" class="identity-preview" src="{{backPreview}}" mode="aspectFit" />{{form.idBack ? '国徽面已上传' : '上传身份证国徽面'}}</view></view></view>
+  <view class="form-card bio-card">
+    <view class="label">个人介绍 <text class="optional">选填</text></view>
+    <textarea disabled="{{reviewPending}}" value="{{form.bio}}" data-field="bio" bindinput="onInput" placeholder="简单介绍你的演唱经历和擅长曲目" placeholder-class="placeholder" maxlength="300" />
+    <view class="counter">{{form.bio.length}}/300</view>
+  </view>
+  <button class="submit-button {{reviewPending ? 'submit-pending' : ''}}" bindtap="submit" loading="{{submitting}}" disabled="{{submitting || (reviewPending)}}">{{submitting ? '提交中' : reviewPending ? '审核中' : '提交审核'}}</button>
+  </block>
+  <view wx:if="{{!loading && !loadFailed && application && application.status === 'approved'}}" class="readonly-application">
+    <view wx:if="{{application.status === 'approved'}}" class="intro-title">已提交资料</view>
+    <view class="form-card"><view class="field"><text class="label">姓名</text><text>{{form.name}}</text></view><view class="field"><text class="label">手机号</text><text>{{form.phone}}</text></view><view class="field"><text class="label">所在城市</text><text>{{form.city}}</text></view><view class="field"><text class="label">详细地址</text><text>{{form.address || '—'}}</text></view><view class="field"><text class="label">演员类型</text><text>{{form.styles}}</text></view></view>
+    <view class="form-card bio-card"><view class="label">身份证照片</view><view class="identity-row"><view class="identity-upload"><image wx:if="{{frontPreview}}" class="identity-preview" src="{{frontPreview}}" mode="aspectFit" />{{frontPreview ? '身份证人像面' : '已提交'}}</view><view class="identity-upload"><image wx:if="{{backPreview}}" class="identity-preview" src="{{backPreview}}" mode="aspectFit" />{{backPreview ? '身份证国徽面' : '已提交'}}</view></view></view>
+    <view wx:if="{{form.bio}}" class="form-card bio-card"><view class="label">个人介绍</view><view>{{form.bio}}</view></view>
+  </view>
+</view>

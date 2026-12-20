@@ -1,0 +1,66 @@
+.detail-page { min-height:100vh; background:var(--ui-canvas); color:var(--ui-ink); padding-bottom:calc(16rpx + env(safe-area-inset-bottom)); }
+.hero { position:relative; height:404rpx; background:var(--ui-soft); }
+.hero-photo { display:block; width:100%; height:100%; }
+.top-actions { position:absolute; left:20rpx; }
+.back { display:flex; align-items:center; justify-content:center; width:54rpx; height:64rpx; padding:0; background:rgba(37,40,55,.35); border-radius:var(--ui-radius); }
+.back image { width:32rpx; height:32rpx; transform:rotate(180deg); filter:brightness(0) invert(1); }
+.profile { position:relative; margin-top:-6rpx; padding:20rpx 28rpx 0; background:#fff; border-radius:var(--ui-radius) var(--ui-radius) 0 0; }
+.identity { display:flex; align-items:flex-start; gap:18rpx; min-height:182rpx; }
+.avatar { flex:none; width:194rpx; height:194rpx; border:5rpx solid #fff; border-radius:50%; margin-top:-66rpx; background:var(--ui-soft); }
+.identity-copy,.song-copy { flex:1; min-width:0; }
+.name-line { display:flex; flex-wrap:wrap; align-items:center; gap:10rpx; }
+.name { font-size: var(--ui-heading); font-weight:600; line-height:44rpx; }
+.verified,.tags text { color:var(--ui-strong-muted); background:var(--ui-soft); border-radius:var(--ui-radius); padding:2rpx 14rpx; font-size:22rpx; }
+.meta { display:flex; align-items:center; gap:6rpx; color:var(--ui-muted); font-size:22rpx; line-height:36rpx; }
+.meta image { width:24rpx; height:24rpx; }
+.outline { flex:none; padding:0; margin:0; color:var(--ui-strong-muted); background:#fff; border:2rpx solid var(--ui-strong-muted); font-size:24rpx; line-height:62rpx; height:66rpx; }
+.follow { width:124rpx; border-radius:var(--ui-radius); }
+.bio { color:var(--ui-strong-muted); font-size:26rpx; line-height:43rpx; overflow-wrap:anywhere; }
+.tags { display:flex; flex-wrap:wrap; gap:18rpx; margin-top:16rpx; }
+.stats { display:flex; padding:44rpx 0 38rpx; }
+.stat { flex:1; display:flex; flex-direction:column; align-items:center; font-size: var(--ui-body); font-weight:600; text-align:center; }
+.stat + .stat { border-left:1rpx solid var(--ui-soft); }
+.stat text + text { font-size:22rpx; color:var(--ui-muted); font-weight:400; }
+.tabs { display:flex; background:#fff; border-top:1rpx solid var(--ui-line); height:94rpx; }
+.tabs .tab { flex:1; text-align:center; line-height:94rpx; color:var(--ui-muted); font-size:26rpx; position:relative; }
+.tabs .active { color:var(--ui-strong-muted); font-weight:600; }
+.tabs .active::after { content:''; position:absolute; bottom:0; left:50%; width:42rpx; height:5rpx; transform:translateX(-50%); border-radius:4rpx; background:var(--ui-strong-muted); }
+.songs { padding:0 34rpx; background:#fff; }
+.song { display:flex; align-items:center; gap:26rpx; min-height:136rpx; padding:14rpx 0; border-bottom:1rpx solid var(--ui-line); }
+.cover { flex:none; width:100rpx; height:100rpx; border-radius:var(--ui-radius); background:var(--ui-soft); }
+.song-title { font-size: var(--ui-body); font-weight:600; }
+.artist { font-size: var(--ui-caption); color:var(--ui-muted); }
+.price { min-width:90rpx; font-size:30rpx; font-weight:600; color:var(--ui-strong-muted); }
+.order { width:136rpx; border-radius:var(--ui-radius); }
+.state { padding:40rpx 32rpx; text-align:center; font-size:26rpx; color:var(--ui-muted); }
+.intro { text-align:left; }
+
+/* Controls match the reference dimensions without native button sizing. */
+.back,.outline { box-sizing:border-box; cursor:pointer; }
+.back { background:transparent; }
+.identity { min-height:162rpx; }
+.avatar { box-sizing:border-box; flex:0 0 194rpx; position:relative; left:-6rpx; }
+.name-line { column-gap:10rpx; }
+.verified { white-space:nowrap; }
+.meta image { flex:none; }
+.rating-row { white-space:nowrap; }
+.rating-score { color:#d9a34c; font-weight:600; }
+.outline { display:flex; align-items:center; justify-content:center; line-height:1.25; }
+.follow { flex:0 0 124rpx; }
+.stats { padding:62rpx 0 47rpx; }
+.tabs { height:88rpx; }
+.tabs .tab { line-height:88rpx; }
+.song { gap:24rpx; min-height:137rpx; }
+.song-title,.artist { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.price { flex:none; white-space:nowrap; }
+.order { flex:0 0 136rpx; }
+.service-rates { padding: 22rpx 28rpx 8rpx; background: #fff; border-top: 1rpx solid var(--ui-line); }
+.rates-heading { font-size: 30rpx; font-weight: 600; }
+.rate-item { display: flex; align-items: flex-start; gap: 20rpx; padding: 20rpx 0; }
+.rate-item + .rate-item { border-top: 1rpx solid var(--ui-line); }
+.rate-copy { flex: 1; min-width: 0; }
+.rate-title { font-size: 26rpx; }
+.rate-note { margin-top: 6rpx; color: var(--ui-muted); font-size: var(--ui-caption); }
+.rate-price { flex: none; color: var(--ui-strong-muted); font-size: 27rpx; font-weight: 600; }
+.rate-price text { color: var(--ui-muted); font-size: 21rpx; font-weight: 400; }
+ .rate-actions { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 12rpx; } .rate-order { width: 136rpx; height: 60rpx; border-radius: var(--ui-radius); }

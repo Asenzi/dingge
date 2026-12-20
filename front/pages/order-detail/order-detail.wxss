@@ -1,0 +1,28 @@
+.detail-page { min-height: 100vh; padding: var(--ui-gutter) var(--ui-gutter) calc(24rpx + env(safe-area-inset-bottom)); background: var(--ui-canvas); color: var(--ui-ink); }
+.detail-page.with-actions { padding-bottom: calc(112rpx + env(safe-area-inset-bottom)); }
+.detail-card { padding: 24rpx; margin-bottom: var(--ui-gap); background: #fff; border-radius: var(--ui-radius); }
+.overview-head, .info-row, .detail-actions { display: flex; align-items: center; gap: 16rpx; }
+.overview-head { justify-content: space-between; align-items: flex-start; margin-bottom: 8rpx; }
+.title { min-width: 0; font-weight: 650; font-size: var(--ui-heading); overflow-wrap: anywhere; }
+.status { flex: none; font-size: var(--ui-caption); color: var(--ui-ink); background: var(--ui-soft); border-radius: var(--ui-radius); padding: 4rpx 12rpx; }
+.muted, .label { color: var(--ui-muted); font-size: var(--ui-caption); }
+.amount-row { justify-content: space-between; margin-top: 20rpx; padding-top: 16rpx; border-top: 1rpx solid var(--ui-line); }
+.amount { font-weight: 700; font-size: 38rpx; }
+.payment-note { margin-top: 12rpx; color: var(--ui-strong-muted); font-size: var(--ui-caption); }
+.section-title { margin-bottom: 8rpx; }
+.info-row { padding: 12rpx 0; align-items: flex-start; }
+.info-row:last-child { padding-bottom: 0; }
+.info-row + .info-row { border-top: 1rpx solid var(--ui-line); }
+.label { flex: 0 0 92rpx; }
+.value { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 26rpx; }
+.order-id .value { word-break: break-all; }
+.copy { flex: none; color: var(--ui-strong-muted); font-size: var(--ui-caption); }
+.progress { justify-content: space-between; }
+.progress .muted { text-align: right; }
+.detail-actions { position: fixed; z-index: 2; bottom: 0; left: 0; right: 0; justify-content: flex-end; padding: 12rpx var(--ui-gutter) calc(12rpx + env(safe-area-inset-bottom)); background: #fff; border-top: 1rpx solid var(--ui-line); }
+.secondary, .primary { margin: 0; width: auto; max-width: none; padding: 0 24rpx; height: 68rpx; line-height: 66rpx; font-size: var(--ui-body); border-radius: var(--ui-radius); }
+.secondary { background: #fff; color: var(--ui-strong-muted); border: 1rpx solid var(--ui-line); }
+.primary { flex: 1; min-width: 0; background: var(--ui-action); color: #fff; }
+button[disabled] { opacity: .55; }
+.state { padding: 48rpx 24rpx; text-align: center; color: var(--ui-muted); }
+.state .secondary { margin: 20rpx auto 0; }

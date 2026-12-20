@@ -1,0 +1,24 @@
+<view class="detail-page">
+ <view wx:if="{{loading}}" class="state">加载中…</view>
+ <view wx:elif="{{error}}" class="state"><view>{{error}}</view><button bindtap="load">重新加载</button></view>
+ <block wx:elif="{{order}}">
+  <view class="card publisher"><image class="publisher-avatar" src="{{order.publisher_avatar || '/assets/icons/profile/user.svg'}}" mode="aspectFill"/><text class="publisher-name">{{order.publisher_name || '微信用户'}}</text></view>
+  <view class="card overview">
+   <view class="heading"><text class="title">{{order.title}}</text><text class="status">{{order.statusText}}</text></view>
+   <view class="subtitle">{{order.style}} · {{order.performer_count}}位演员</view>
+   <view class="budget"><text class="currency">¥</text>{{order.amount}}<text class="budget-label">总预算</text></view>
+  </view>
+  <view class="card"><view class="section-title">演出安排</view>
+   <view class="row"><text class="label">开始时间</text><text class="value">{{order.start}}</text></view>
+   <view class="row"><text class="label">结束时间</text><text class="value">{{order.end}}</text></view>
+   <view class="row"><text class="label">演出区域</text><text class="value">{{order.region}}</text></view>
+   <view class="row"><text class="label">演唱类型</text><text class="value">{{order.style}}</text></view>
+   <view class="row"><text class="label">演唱人数</text><text class="value">{{order.performer_count}}位</text></view>
+  </view>
+  <view wx:if="{{owner}}" class="card"><view class="section-title">联系人与地点</view><view class="description">{{order.address}}</view><view class="description">{{order.contact_name}} {{order.contact_phone}}</view><view wx:for="{{order.performers}}" wx:key="id" class="description">出演歌手 {{item.name}}</view></view>
+  <view wx:if="{{order.status==='open'}}" class="card"><view class="section-title">选人截止时间</view><view class="description">{{deadline}}</view></view>
+  <view class="card"><view class="section-title">定制要求</view><view class="description" selectable>{{order.description}}</view></view>
+  <view class="card"><view class="section-title">演出安排说明</view><view class="description muted">申请后由发布者挑选出演歌手。入选后可在“我的演出”查看详细地址、联系人和演出安排。</view></view>
+  <view class="detail-footer"><button class="primary" bindtap="apply" loading="{{submitting}}" disabled="{{submitting || (!owner && !canApply && result!=='selected')}}">{{owner ? '返回我的订单' : buttonText}}</button></view>
+ </block>
+</view>

@@ -1,0 +1,34 @@
+<view class="detail-page {{order.status === 'unpaid' && !loading && !error ? 'with-actions' : ''}}">
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+  <view wx:elif="{{error}}" class="detail-card state">
+    <view bindtap="load">{{error}} · 点击重试</view>
+    <button class="secondary" bindtap="login">重新登录</button>
+  </view>
+  <block wx:elif="{{order}}">
+    <view class="detail-card overview">
+      <view class="overview-head"><text class="title">{{order.song_title}}</text><text class="status">{{order.statusText || order.status}}</text></view>
+      <view class="muted">{{order.singer_name}} · {{order.service_type === 'reserve' ? '提前预约' : '即时点歌'}}</view>
+      <view wx:if="{{!singerView}}" class="info-row amount-row"><text class="muted">订单金额</text><text class="amount">¥{{order.amount}}</text></view>
+      <view wx:if="{{order.status === 'unpaid' && !paymentAvailable}}" class="payment-note">微信支付暂未开通，订单已保留，尚未扣款。</view>
+    </view>
+    <view class="detail-card">
+      <view class="title section-title">演出安排</view>
+      <view class="info-row"><text class="label">时间</text><text class="value">{{order.time}}</text></view>
+      <view class="info-row"><text class="label">地点</text><text class="value" selectable>{{order.address}}</text></view>
+      <view class="info-row"><text class="label">联系人</text><text class="value">{{order.contact_name}} · {{order.contact_phone}}</text></view>
+      <view wx:if="{{order.remark}}" class="info-row"><text class="label">备注</text><text class="value">{{order.remark}}</text></view>
+    </view>
+    <view class="detail-card">
+      <view class="title section-title">订单信息</view>
+      <view class="info-row order-id"><text class="label">订单号</text><text class="value">{{order.order_no}}</text><text class="copy" role="button" bindtap="copy">复制</text></view>
+    </view>
+    <view wx:if="{{events.length}}" class="detail-card">
+      <view class="title section-title">订单进度</view>
+      <view class="info-row progress" wx:for="{{events}}" wx:key="index"><text>{{item.label || item.to_status}}</text><text class="muted">{{item.time}}</text></view>
+    </view>
+    <view wx:if="{{!singerView && order.canCancel}}" class="detail-actions">
+      <button class="secondary" bindtap="cancel" disabled="{{busy}}">取消订单</button>
+      <button wx:if="{{paymentAvailable && order.status === 'unpaid'}}" class="primary" bindtap="pay" loading="{{busy}}" disabled="{{busy}}">微信支付 ¥{{order.amount}}</button>
+    </view>
+  </block>
+</view>

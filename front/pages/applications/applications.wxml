@@ -1,0 +1,21 @@
+<view class="page">
+ <view wx:if="{{error}}" class="card" bindtap="load">{{error}} · 点击重试</view>
+ <view wx:if="{{loading}}" class="note">加载中…</view>
+ <block wx:if="{{!item}}">
+  <view class="filters"><view wx:for="{{filters}}" wx:key="key" class="{{filter===item.key?'selected':''}}" data-key="{{item.key}}" bindtap="select">{{item.name}}</view></view>
+  <view wx:if="{{!loading && !items.length && !error}}" class="card note">暂无申请记录</view>
+  <view class="card" wx:for="{{items}}" wx:key="id" bindtap="open" data-id="{{item.id}}">
+   <view class="heading"><text>{{item.title}}</text><text class="note">{{item.statusText}}</text></view>
+   <view class="note">{{item.start}}</view><view class="note">{{item.region}} · {{item.style}}</view>
+  </view>
+ </block>
+ <block wx:else>
+  <view class="card"><view class="heading"><text>{{item.title}}</text><text>{{item.statusText}}</text></view><view class="note">接单收入 ¥{{item.income}}</view></view>
+  <view class="card"><view class="title">演出安排</view><view class="row">开始时间<text>{{item.start}}</text></view><view class="row">结束时间<text>{{item.end}}</text></view><view class="row">演出地点<text selectable>{{item.region}} {{item.address}}</text></view><view class="row">联系人<text>{{item.contact_name}}</text></view><view class="row" bindtap="call">联系电话<text>{{item.contact_phone}}</text></view></view>
+  <view class="card"><view class="title">演出要求</view><view class="description">{{item.description}}</view></view>
+  <view wx:if="{{item.status==='submitted'}}" class="card note">演出完成已提交，等待发布者或管理员确认。</view>
+  <view wx:if="{{item.action || item.status==='submitted'}}" class="note" bindtap="reportIssue">无法出演或遇到问题？提交异常</view>
+  <view class="note" bindtap="issues">查看异常处理记录 ›</view>
+  <button wx:if="{{item.action}}" bindtap="act" disabled="{{busy}}">{{item.actionText}}</button>
+ </block>
+</view>

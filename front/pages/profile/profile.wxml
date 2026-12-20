@@ -1,0 +1,55 @@
+<view class="profile-page">
+  <view class="user-header" bindtap="editProfile">
+    <view class="avatar-wrap"><image class="avatar {{loggedIn && profile.avatar ? '' : 'avatar-default'}}" src="{{(loggedIn && profile.avatar) || '/assets/icons/profile/user.svg'}}" mode="aspectFill" /></view>
+    <view class="user-copy"><view class="nickname">{{loggedIn ? (profile.nickname || '微信用户') : '去登录'}}</view><view class="user-note">让喜欢的音乐，来到身边</view></view>
+    <view class="edit-link" wx:if="{{loggedIn}}">编辑资料<image class="chevron" src="/assets/icons/profile/chevron-right.svg" /></view>
+  </view>
+
+  <view class="summary-card">
+    <view class="card-heading">
+      <text>{{isSinger && activeRole === 'singer' ? '我的演出' : '我的订单'}}</text>
+      <view class="row-right" bindtap="goOrders">查看全部<image class="chevron" src="/assets/icons/profile/chevron-right.svg" /></view>
+    </view>
+    <view class="order-shortcuts">
+      <view wx:for="{{isSinger && activeRole === 'singer' ? singerShortcuts : orderShortcuts}}" wx:key="key" class="shortcut" bindtap="goOrders" data-filter="{{item.key}}">
+        <image src="{{item.icon}}" mode="aspectFit" />
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="summary-card" wx:if="{{!isSinger}}">
+    <view class="card-heading"><view class="menu-label"><image src="/assets/icons/profile/mic.svg" mode="aspectFit" />成为歌手</view></view>
+    <view class="user-note">分享你的歌声，开启演唱服务</view>
+    <view class="apply-button {{applicationStatus === 'pending' ? 'apply-pending' : ''}}" bindtap="goJoinSinger">{{applicationStatus === 'pending' ? '审核中' : '入驻歌手'}}</view>
+  </view>
+  <view class="summary-card" wx:if="{{isSinger && activeRole === 'singer'}}">
+    <view class="card-heading"><view class="menu-label"><image src="/assets/icons/profile/mic.svg" mode="aspectFit" />歌手工作台</view></view>
+    <view class="menu-row" bindtap="goApplications"><view class="menu-label"><image src="/assets/icons/profile/calendar-days.svg" mode="aspectFit"/>我的申请</view><image class="chevron" src="/assets/icons/profile/chevron-right.svg"/></view>
+    <view class="menu-row" bindtap="goTracks"><view class="menu-label"><image src="/assets/icons/profile/music.svg" mode="aspectFit" />我的曲目</view><image class="chevron" src="/assets/icons/profile/chevron-right.svg" /></view>
+    <view class="menu-row" bindtap="goWallet"><view class="menu-label"><image src="/assets/icons/profile/wallet.svg" mode="aspectFit" />我的钱包</view><image class="chevron" src="/assets/icons/profile/chevron-right.svg" /></view>
+    <view class="menu-row" bindtap="goSchedule"><view class="menu-label"><image src="/assets/icons/profile/calendar-days.svg" mode="aspectFit" />我的档期</view><image class="chevron" src="/assets/icons/profile/chevron-right.svg" /></view>
+  </view>
+
+  <view class="menu-card secondary-card role-switch-card" wx:if="{{isSinger}}" bindtap="toggleRole"><view class="role-switch-copy"><view class="role-switch-title">{{activeRole === 'singer' ? '歌手模式' : '用户模式'}}</view><view class="role-switch-note">切换到{{activeRole === 'singer' ? '用户' : '歌手'}}身份使用对应功能</view></view><view class="role-switch-action">切换为{{activeRole === 'singer' ? '用户' : '歌手'}}<image class="chevron" src="/assets/icons/profile/chevron-right.svg" /></view></view>
+  <view class="menu-card secondary-card"><view class="menu-row" bindtap="goMessages"><view class="menu-label"><image src="/assets/icons/profile/calendar-days.svg" mode="aspectFit"/>消息通知</view><image class="chevron" src="/assets/icons/profile/chevron-right.svg"/></view></view>
+  <view class="menu-card secondary-card">
+    <view class="menu-row" bindtap="editAddress"><view class="menu-label"><image src="/assets/icons/profile/map-pin.svg" />常用地址</view><image class="chevron" src="/assets/icons/profile/chevron-right.svg" /></view>
+  </view>
+  <view class="menu-card secondary-card">
+    <view class="menu-row" bindtap="showHelp"><view class="menu-label"><image src="/assets/icons/profile/headset.svg" mode="aspectFit" />帮助与客服</view><image class="chevron" src="/assets/icons/profile/chevron-right.svg" /></view>
+    <view class="menu-row" bindtap="showAbout"><view class="menu-label"><image src="/assets/icons/profile/info.svg" mode="aspectFit" />关于订歌</view><image class="chevron" src="/assets/icons/profile/chevron-right.svg" /></view>
+    <view class="menu-row" bindtap="openSettings"><view class="menu-label"><image src="/assets/icons/profile/settings.svg" mode="aspectFit" />设置</view><image class="chevron" src="/assets/icons/profile/chevron-right.svg" /></view>
+  </view>
+
+  <view wx:if="{{loggedIn && editing}}" class="sheet-mask" bindtap="closeEditor">
+    <view class="profile-sheet" catchtap="stopTap">
+      <view class="sheet-title">编辑资料</view>
+      <button class="choose-avatar" size="mini" open-type="chooseAvatar" bindchooseavatar="chooseAvatar"><image class="{{draftAvatar ? 'chosen-avatar' : 'default-sheet-avatar'}}" src="{{draftAvatar || '/assets/icons/profile/user.svg'}}" mode="aspectFill" /></button>
+      <view class="avatar-hint">点击更换头像</view>
+      <view class="nickname-field"><text>昵称</text><input type="nickname" value="{{draftNickname}}" bindinput="onNickname" maxlength="20" placeholder="怎么称呼你" /></view>
+      <button class="save-button" bindtap="saveProfile">保存</button>
+      <view class="local-note">头像保存在当前设备，昵称同步至账号</view>
+    </view>
+  </view>
+</view>

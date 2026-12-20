@@ -1,0 +1,10 @@
+<view class="tabbar" wx:if="{{!hidden}}">
+  <view class="tab-item tab-home {{selected === 0 ? 'tab-selected' : ''}}" bindtap="goHome">
+    <image class="tab-icon" src="{{selected === 0 ? '/assets/icons/profile/home-tab.svg' : '/assets/icons/profile/home-tab-muted.svg'}}" mode="aspectFit" />
+    <text>首页</text>
+  </view>
+  <view class="tab-item {{selected === 1 ? 'tab-selected' : ''}}" bindtap="goProfile">
+    <image class="tab-icon" src="{{selected === 1 ? '/assets/icons/profile/user-tab.svg' : '/assets/icons/profile/user-tab-muted.svg'}}" mode="aspectFit" />
+    <text>我的</text>
+  </view>
+</view>

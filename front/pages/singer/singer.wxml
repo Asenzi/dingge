@@ -1,0 +1,47 @@
+<view class="detail-page">
+  <view class="hero">
+    <image wx:if="{{singer}}" class="hero-photo" src="{{singer.hero || '/assets/singers/hero1.jpg'}}" mode="aspectFill" />
+    <view class="top-actions" style="top:{{navTop}}px">
+      <view role="button" class="back" bindtap="back" aria-label="返回"><image src="/assets/icons/profile/chevron-right.svg" /></view>
+    </view>
+  </view>
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+  <view wx:elif="{{error}}" class="state" bindtap="load">{{error}} · 点击重试</view>
+  <block wx:elif="{{singer}}">
+    <view class="profile">
+      <view class="identity">
+        <image class="avatar" src="{{singer.photo}}" mode="aspectFill" />
+        <view class="identity-copy">
+          <view class="name-line"><text class="name">{{singer.name}}</text><text class="verified">认证歌手</text></view>
+          <view class="meta rating-row">
+            <image src="/assets/icons/star-icon.png" mode="aspectFit" />
+            <text wx:if="{{singer.rating && singer.reviewCount}}" class="rating-score">{{singer.rating}}</text>
+            <text wx:if="{{singer.rating && singer.reviewCount}}">（{{singer.reviewCount}}条评价）</text>
+            <text wx:else>暂无评分</text>
+          </view>
+          <view class="meta"><image src="/assets/icons/profile/map-pin.svg" />{{singer.city}} · {{singer.door ? '可上门演出' : '驻场演出'}}</view>
+        </view>
+        <view role="button" class="outline follow" bindtap="toggle" data-key="followed">{{followed ? '已关注' : '关注'}}</view>
+      </view>
+      <view class="bio">{{singer.bio || '歌手暂未填写介绍'}}</view>
+      <view class="tags"><text wx:for="{{singer.tags}}" wx:key="*this">{{item}}</text></view>
+      <view class="stats">
+        <view class="stat"><text>{{singer.shows || '—'}}</text><text>演出场次</text></view>
+        <view class="stat"><text>{{singer.years || '—'}}</text><text>演出经验</text></view>
+        <view class="stat"><text>{{singer.city}}</text><text>服务城市</text></view>
+        <view class="stat"><text>{{singer.door ? '可上门' : '驻场'}}</text><text>服务方式</text></view>
+      </view>
+    </view>
+    <view class="service-rates" wx:if="{{bookedRanges.length}}"><view class="rates-heading">预约中</view><view class="rate-item" wx:for="{{bookedRanges}}" wx:key="index">{{item}}</view></view>
+    <view class="service-rates" wx:if="{{rateGroups.length}}">
+      <view class="rates-heading">收费标准</view>
+      <view class="rate-item" wx:for="{{rateGroups}}" wx:key="id">
+        <view class="rate-copy">
+          <view class="rate-title">{{item.title}}</view>
+          <view class="rate-note">{{item.note}}</view>
+        </view>
+        <view class="rate-actions"><view class="rate-price">¥{{item.price}}<text>／位演员</text></view><view role="button" class="outline rate-order" bindtap="order" data-id="{{item.id}}">点播</view></view>
+      </view>
+    </view>
+  </block>
+</view>

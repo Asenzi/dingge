@@ -1,0 +1,46 @@
+<view class="wallet-page">
+  <view wx:if="{{loading && balance === ''}}" class="empty-card"><view class="empty-note">加载中…</view></view>
+  <view wx:elif="{{error}}" class="empty-card" bindtap="onShow">
+    <view class="empty-title">钱包暂时无法加载</view>
+    <view class="empty-note">{{error}} · 点击重试</view>
+  </view>
+  <block wx:else>
+    <view class="card balance-card">
+      <view class="caption">可提现余额（元）</view>
+      <view class="balance">{{balance}}</view>
+      <view class="field-row">
+        <text class="currency">¥</text>
+        <input class="field" type="digit" value="{{amount}}" bindinput="input" placeholder="填写提现金额" placeholder-class="placeholder" />
+        <text class="all" bindtap="fillAll">全部</text>
+      </view>
+      <button class="primary" bindtap="withdraw" disabled="{{busy || !(balance > 0)}}" loading="{{busy}}">申请提现</button>
+      <view class="note">提现由平台人工打款，受理后会登记打款流水号</view>
+    </view>
+
+    <view class="card">
+      <view class="title">收支明细</view>
+      <view wx:if="{{!entries.length}}" class="note">暂无流水</view>
+      <view class="row" wx:for="{{entries}}" wx:key="id">
+        <view class="row-copy">
+          <view class="row-label">{{item.label}}</view>
+          <view class="row-meta">预约 #{{item.request_id}} · {{item.time}}</view>
+        </view>
+        <text class="row-amount {{item.negative ? 'minus' : ''}}">{{item.amount}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="title">提现记录</view>
+      <view wx:if="{{!withdrawals.length}}" class="note">暂无提现申请</view>
+      <view class="row" wx:for="{{withdrawals}}" wx:key="id">
+        <view class="row-copy">
+          <view class="row-label">¥{{item.amount}}</view>
+          <view class="row-meta">{{item.time}}</view>
+          <view wx:if="{{item.reference_no}}" class="row-meta">流水号 {{item.reference_no}}</view>
+          <view wx:if="{{item.reason}}" class="row-meta">{{item.reason}}</view>
+        </view>
+        <text class="status">{{item.label}}</text>
+      </view>
+    </view>
+  </block>
+</view>
